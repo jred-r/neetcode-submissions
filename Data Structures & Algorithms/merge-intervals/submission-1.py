@@ -1,0 +1,16 @@
+class Solution:
+    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+        n = len(intervals)
+        if n == 1:
+            return intervals
+        intervals.sort(key=lambda x: x[0])
+        stack = []
+        for interval in intervals:
+            if not stack or stack[-1][1] < interval[0]:
+                stack.append(interval)
+            else:
+                stack[-1][1] = max(stack[-1][1], interval[1])
+                 
+        return stack
+
+        

@@ -1,19 +1,19 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        para = {"}": "{", "]": "[", ")": "("}
+        n = len(s)
+        if n % 2 != 0:
+            return False
+
         stack = []
-        for c in s:
-            if c in para:
-                if stack and stack[-1] == para[c]:
-                    stack.pop()
-                else:
-                    return False
-            else:
-                stack.append(c)
-            
-        return True if not stack else False
-        
+        pairs = {
+            "}": "{",
+            ")": "(",
+            "]": "[",
+        }
+        for ch in s:
+            if not ch in pairs:
+                stack.append(ch)
+            elif not stack or stack.pop() != pairs[ch]:
+                return False
 
-
-
-    
+        return not stack
